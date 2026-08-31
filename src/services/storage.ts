@@ -19,6 +19,13 @@ function isAppData(value: unknown): value is AppData {
   )
 }
 
+function normalizeAppData(data: AppData): AppData {
+  const raw = (data as AppData & { monthlySpendingTarget?: unknown }).monthlySpendingTarget
+  const monthlySpendingTarget =
+    typeof raw === 'number' && Number.isFinite(raw) && raw > 0 ? raw : null
+  return { ...data, monthlySpendingTarget }
+}
+
 function safeParse(raw: string | null): AppData | null {
   if (!raw) return null
   try {
@@ -31,10 +38,10 @@ function safeParse(raw: string | null): AppData | null {
       (parsed as Envelope).version === STORAGE_VERSION &&
       isAppData((parsed as Envelope).data)
     ) {
-      return (parsed as Envelope).data
+      return normalizeAppData((parsed as Envelope).data)
     }
     // Legacy or unwrapped: try the raw as AppData directly.
-    if (isAppData(parsed)) return parsed
+    if (isAppData(parsed)) return normalizeAppData(parsed)
     return null
   } catch {
     return null

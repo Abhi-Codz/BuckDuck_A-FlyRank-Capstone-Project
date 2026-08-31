@@ -25,6 +25,7 @@ type Action =
   | { type: 'delete_goal'; id: string }
   | { type: 'load_demo' }
   | { type: 'reset' }
+  | { type: 'set_monthly_spending_target'; amount: number }
 
 function reducer(state: AppData, action: Action): AppData {
   switch (action.type) {
@@ -67,9 +68,14 @@ function reducer(state: AppData, action: Action): AppData {
         savingsGoals: state.savingsGoals.filter((g) => g.id !== action.id),
       }
     case 'load_demo':
-      return buildDemoData()
+      return {
+        ...buildDemoData(),
+        monthlySpendingTarget: state.monthlySpendingTarget,
+      }
     case 'reset':
       return EMPTY_APP_DATA
+    case 'set_monthly_spending_target':
+      return { ...state, monthlySpendingTarget: action.amount }
     default:
       return state
   }
@@ -132,6 +138,10 @@ export const appActions = {
   loadDemo: () => ({ type: 'load_demo' as const }),
   reset: () => ({ type: 'reset' as const }),
   set: (data: AppData) => ({ type: 'set' as const, data }),
+  setMonthlySpendingTarget: (amount: number) => ({
+    type: 'set_monthly_spending_target' as const,
+    amount,
+  }),
 }
 
 export function useResetAllData() {

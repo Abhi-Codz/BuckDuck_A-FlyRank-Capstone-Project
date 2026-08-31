@@ -67,6 +67,8 @@ export interface AppData {
   savingsGoals: SavingsGoal[]
   /** True when the dataset currently loaded is the bundled demo. */
   isDemoData: boolean
+  /** Optional monthly spending cap in INR. Null when unset. */
+  monthlySpendingTarget: number | null
 }
 
 export const EMPTY_APP_DATA: AppData = {
@@ -74,4 +76,5 @@ export const EMPTY_APP_DATA: AppData = {
   budgets: [],
   savingsGoals: [],
   isDemoData: false,
+  monthlySpendingTarget: null,
 }

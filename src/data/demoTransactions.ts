@@ -213,6 +213,7 @@ export function buildDemoData(now: Date = new Date()): AppData {
     budgets,
     savingsGoals,
     isDemoData: true,
+    monthlySpendingTarget: null,
   }
 }
 

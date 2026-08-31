@@ -1,7 +1,11 @@
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { useAppData, appActions, useResetAllData } from '../hooks/useAppData'
 import { parseCsv } from '../services/csv'
+import { parseMonthlySpendingTarget } from '../services/monthlySpendingTarget'
 import { Button, Card, ErrorBanner, Pill } from '../components/ui/primitives'
+
+const TARGET_INPUT_ID = 'monthly-spending-target'
+const TARGET_ERROR_ID = 'monthly-spending-target-error'
 
 export function SettingsPage() {
   const { data, dispatch } = useAppData()
@@ -10,6 +14,15 @@ export function SettingsPage() {
   const [status, setStatus] = useState<{ kind: 'idle' } | { kind: 'success'; message: string } | { kind: 'error'; message: string }>(
     { kind: 'idle' },
   )
+  const [targetStr, setTargetStr] = useState(
+    data.monthlySpendingTarget != null ? String(data.monthlySpendingTarget) : '',
+  )
+  const [targetError, setTargetError] = useState<string | null>(null)
+  const [targetSaved, setTargetSaved] = useState(false)
+
+  useEffect(() => {
+    setTargetStr(data.monthlySpendingTarget != null ? String(data.monthlySpendingTarget) : '')
+  }, [data.monthlySpendingTarget])
 
   function onFile(e: React.ChangeEvent<HTMLInputElement>) {
     setStatus({ kind: 'idle' })
@@ -33,6 +46,19 @@ export function SettingsPage() {
     }
     reader.onerror = () => setStatus({ kind: 'error', message: 'Could not read the file.' })
     reader.readAsText(file)
+  }
+
+  function onSaveTarget(e: React.FormEvent) {
+    e.preventDefault()
+    setTargetSaved(false)
+    const result = parseMonthlySpendingTarget(targetStr)
+    if (!result.ok) {
+      setTargetError(result.error)
+      return
+    }
+    setTargetError(null)
+    dispatch(appActions.setMonthlySpendingTarget(result.amount))
+    setTargetSaved(true)
   }
 
   return (
@@ -74,6 +100,61 @@ export function SettingsPage() {
               Clear all data
             </Button>
           </div>
+        </Card>
+
+        <Card ariaLabel="Monthly spending target">
+          <h3 style={{ marginBottom: 'var(--space-2)' }}>Monthly spending target</h3>
+          <p
+            style={{
+              color: 'var(--color-text-muted)',
+              fontSize: 'var(--text-sm)',
+              marginBottom: 'var(--space-4)',
+            }}
+          >
+            Set a positive amount in rupees (₹) as a cap for the month. This is stored on this
+            device with your other BuckDuck data.
+          </p>
+          <form
+            onSubmit={onSaveTarget}
+            style={{ display: 'flex', flexDirection: 'column', gap: 'var(--space-3)' }}
+            noValidate
+          >
+            <div>
+              <label
+                htmlFor={TARGET_INPUT_ID}
+                style={{ display: 'block', fontSize: 'var(--text-sm)', marginBottom: 'var(--space-1)' }}
+              >
+                Monthly spending target (₹)
+              </label>
+              <input
+                id={TARGET_INPUT_ID}
+                name="monthlySpendingTarget"
+                type="text"
+                inputMode="decimal"
+                autoComplete="off"
+                value={targetStr}
+                onChange={(e) => {
+                  setTargetStr(e.target.value)
+                  setTargetError(null)
+                  setTargetSaved(false)
+                }}
+                aria-invalid={targetError != null}
+                aria-describedby={targetError ? TARGET_ERROR_ID : undefined}
+                style={inputStyle}
+              />
+            </div>
+            {targetError && (
+              <div id={TARGET_ERROR_ID}>
+                <ErrorBanner message={targetError} />
+              </div>
+            )}
+            {targetSaved && data.monthlySpendingTarget != null && (
+              <Pill tone="success">Saved ₹{data.monthlySpendingTarget}.</Pill>
+            )}
+            <Button type="submit" type_attr="submit">
+              Save target
+            </Button>
+          </form>
         </Card>
 
         <Card>
@@ -123,6 +204,17 @@ export function SettingsPage() {
       </div>
     </div>
   )
+}
+
+const inputStyle: React.CSSProperties = {
+  width: '100%',
+  padding: 'var(--space-2) var(--space-3)',
+  borderRadius: 'var(--radius-md)',
+  border: '1px solid var(--color-border-strong)',
+  background: 'var(--color-surface)',
+  fontFamily: 'inherit',
+  fontSize: 'var(--text-sm)',
+  color: 'var(--color-text)',
 }
 
 function PageHeader({ title, subtitle }: { title: string; subtitle?: string }) {
