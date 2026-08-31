@@ -1,0 +1,150 @@
+/* Isolated demo styles. Not imported by the BuckDuck application. */
+
+:root {
+  color-scheme: light;
+  font-family: system-ui, sans-serif;
+  line-height: 1.5;
+  color: #1b1b1f;
+  background: #f6f6f8;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+.playground {
+  max-width: 42rem;
+  margin: 0 auto;
+  padding: 1.5rem;
+}
+
+.playground section {
+  margin-top: 2rem;
+}
+
+.playground h1,
+.playground h2 {
+  line-height: 1.2;
+}
+
+.playground-button,
+.playground-disclosure-trigger,
+.playground-tab,
+.playground-field input {
+  font: inherit;
+}
+
+.playground-button {
+  margin-right: 0.5rem;
+  margin-top: 0.5rem;
+  padding: 0.4rem 0.75rem;
+  border: 1px solid #2f5d4a;
+  border-radius: 0.35rem;
+  background: #2f5d4a;
+  color: #fff;
+  cursor: pointer;
+}
+
+.playground-button-secondary {
+  background: #fff;
+  color: #1b1b1f;
+  border-color: #c5c5ce;
+}
+
+.playground-disclosure {
+  border: 1px solid #d5d5dc;
+  border-radius: 0.5rem;
+  background: #fff;
+}
+
+.playground-disclosure-trigger {
+  display: flex;
+  width: 100%;
+  gap: 0.5rem;
+  align-items: center;
+  padding: 0.75rem 1rem;
+  border: 0;
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+}
+
+.playground-disclosure-content {
+  padding: 0 1rem 1rem;
+}
+
+.playground-tablist {
+  display: flex;
+  gap: 0.25rem;
+  border-bottom: 1px solid #d5d5dc;
+}
+
+.playground-tab {
+  padding: 0.5rem 0.85rem;
+  border: 1px solid transparent;
+  border-bottom: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.playground-tab.is-active {
+  background: #fff;
+  border-color: #d5d5dc;
+  border-radius: 0.35rem 0.35rem 0 0;
+}
+
+.playground-tabpanel {
+  padding: 1rem;
+  border: 1px solid #d5d5dc;
+  border-top: 0;
+  background: #fff;
+}
+
+.playground-tabpanel:focus {
+  outline: 2px solid #2f5d4a;
+  outline-offset: -2px;
+}
+
+.playground-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  margin: 1rem 0;
+}
+
+.playground-field input {
+  padding: 0.4rem 0.5rem;
+}
+
+.playground-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+  background: rgb(0 0 0 / 45%);
+}
+
+.playground-modal-dialog {
+  width: min(28rem, 100%);
+  padding: 1.25rem;
+  border-radius: 0.6rem;
+  background: #fff;
+  box-shadow: 0 12px 40px rgb(0 0 0 / 20%);
+}
+
+.playground-modal-dialog:focus {
+  outline: 2px solid #2f5d4a;
+}
+
+.playground-modal-title {
+  margin: 0 0 0.75rem;
+}
+
+.playground-modal-body {
+  margin-bottom: 1rem;
+}
