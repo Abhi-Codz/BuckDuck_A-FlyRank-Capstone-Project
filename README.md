@@ -2,8 +2,6 @@
 
 > Where did my money actually go? An AI-enhanced personal finance awareness, for UPI-first students, or rather individuals..
 
-(#Note: Worry not, soon enough I ought to rewrite it all by myself, rather than relying on a model. For the urgency, this will do. My apologies.)
-
 A small, production-ready React + Vite + TypeScript capstone that turns messy transaction history into a clear picture of "where it went" + "one specific thing to do about it." The app runs entirely in the browser; the AI feature is a thin serverless proxy so the API key never leaves the server.
 
 ## Project Brief
@@ -91,9 +89,11 @@ The app is a hand-built vanilla-CSS design system in `src/index.css`. No Tailwin
 
 ## AI Integration
 
-### What the AI does (three jobs)
+### What the AI does
 
-1. **Categorization (deterministic by default, AI when ambiguous)** — during CSV import, ambiguous merchant strings can be passed to the AI for a category suggestion. Falls back to `categorizeByKeyword()`.
+Groq is used **only** for Insights. CSV import never sends merchant names or individual rows to the model.
+
+1. **Categorization (client-side, not AI)** — on import, `categorizeByKeyword()` maps merchant strings to categories. Unrecognised merchants become `Other`. This path is fully local.
 2. **Pattern detection** — given this month's totals per category and last month's, identify the largest *change*, not the largest category.
 3. **Suggestions** — translate one specific pattern into one specific, non-judgmental recommendation, with an estimated impact in the user's currency.
 
