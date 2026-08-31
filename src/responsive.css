@@ -1,0 +1,42 @@
+/* ============================================================
+   BuckDuck — responsive layout
+   The floating dock is the same component on every viewport;
+   only its size and the page padding adapt.
+   ============================================================ */
+
+/* Narrow viewports: tighter dock, less page padding, smaller icons. */
+@media (max-width: 640px) {
+  .bd-dock {
+    padding: 6px 8px;
+    gap: 0;
+  }
+
+  .bd-dock-item {
+    width: 42px;
+    height: 42px;
+  }
+
+  .bd-dock-item-icon {
+    width: 22px;
+    height: 22px;
+  }
+
+  .bd-dock-divider {
+    height: 22px;
+    margin: 0 4px;
+  }
+}
+
+/* Wide viewports: a little more breathing room. */
+@media (min-width: 1024px) {
+  main#main.bd-page {
+    padding: var(--space-10) var(--space-10) !important;
+  }
+}
+
+/* Very narrow phones: keep the dock from running off the edge. */
+@media (max-width: 380px) {
+  .bd-dock {
+    max-width: calc(100vw - 24px);
+  }
+}

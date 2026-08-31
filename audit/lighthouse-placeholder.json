@@ -1,0 +1,10 @@
+{
+  "_comment": "Run `npx lighthouse http://localhost:4173 --output=json --output-path=./audit/lighthouse.json` after `npm run preview` to populate this with real scores.",
+  "_status": "placeholder",
+  "expected_targets": {
+    "performance": ">= 90",
+    "accessibility": ">= 95",
+    "best_practices": ">= 90",
+    "seo": ">= 90"
+  }
+}

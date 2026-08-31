@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/icon-192.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta
+      name="description"
+      content="BuckDuck — Understand where your UPI money actually goes. Local-first finance awareness for students."
+    />
+
+    <!-- Fonts: Courier Prime for content, Playfair Display for display headings. -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&family=Playfair+Display:wght@600;700;800&display=swap"
+    />
+
+    <!-- Inline pre-paint theme script: applies stored theme before CSS loads to prevent flash. -->
+    <script>
+      ;(function () {
+        try {
+          var stored = localStorage.getItem('buckduck-theme')
+          if (stored === 'light' || stored === 'dark') {
+            document.documentElement.setAttribute('data-theme', stored)
+          }
+        } catch (_) {}
+      })()
+    </script>
+
+    <!-- theme-color adapts to light/dark system theme. -->
+    <meta name="theme-color" content="#0b3d2e" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0f1419" media="(prefers-color-scheme: dark)" />
+
+    <!-- iOS / iPadOS PWA behavior. -->
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="BuckDuck" />
+
+    <!-- Android Chrome address bar color matches the system. -->
+    <meta name="color-scheme" content="light dark" />
+
+    <title>BuckDuck — Where did my money go?</title>
+    <script type="module" crossorigin src="/assets/index-CxLZJWCr.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-Dq92UzhU.css">
+  </head>
+  <body>
+    <div id="root"></div>
+  </body>
+</html>

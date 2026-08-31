@@ -1,0 +1,1570 @@
+
+/* ============================================================
+   BuckDuck — Design Tokens & Base Styles
+   - Fonts: Playfair Display (display), Courier Prime (content)
+   - Themes: prefers-color-scheme (auto) + manual override
+   - Palette: soft sage + warm neutrals, easy on the eyes
+   - Motion: respects prefers-reduced-motion
+   - Desktop: macOS/Finder-inspired translucent sidebar
+   - Mobile: translucent floating dock
+   ============================================================ */
+
+:root {
+  /* Brand — soft sage */
+  --color-brand: #4a7a64;
+  --color-brand-hover: #5a8e75;
+  --color-brand-soft: #e6ede8;
+  --color-brand-fg: #ffffff;
+  --color-accent: #d49030;
+  --color-accent-soft: #faf0d8;
+
+  /* Surfaces */
+    /* Surfaces (light) */
+    --color-bg: #FEFEFE;
+    --color-surface: #F2F2F3;
+    --color-surface-2: #EAEAEB;
+  
+    /* Text (light) */
+    --color-text: #252629;
+    --color-text-muted: #686A70;
+    --color-text-subtle: #96989E;
+    --color-text-on-brand: #ffffff;
+  
+    /* Borders (light) */
+    --color-border: rgba(0, 0, 0, 0.075);
+    --color-border-strong: rgba(0, 0, 0, 0.12);
+
+  /* Status */
+  --color-success: #3a7a4e;
+  --color-success-soft: #e0ede5;
+  --color-warning: #a86a1a;
+  --color-warning-soft: #faf0d8;
+  --color-danger: #a8443a;
+  --color-danger-soft: #f5dedb;
+  --color-info: #3a5fa0;
+  --color-info-soft: #dde4f0;
+
+  /* Category colors */
+  --cat-food: #c75d4a;
+  --cat-shopping: #c9882a;
+  --cat-transport: #4a7cc0;
+  --cat-entertainment: #8a5cc0;
+  --cat-bills: #6a7480;
+  --cat-education: #2a9a8a;
+  --cat-healthcare: #c45a8a;
+  --cat-income: #3a7a4e;
+  --cat-other: #8a94a0;
+
+  /* Spacing */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+
+  /* Radius */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-xl: 20px;
+  --radius-pill: 999px;
+
+  /* Typography */
+  --font-display: "Playfair Display", "Iowan Old Style",
+    "Palatino Linotype", Georgia, serif;
+
+  --font-sans: "Courier Prime", ui-monospace,
+    SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+
+  --font-mono: "Courier Prime", ui-monospace,
+    SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.25rem;
+  --text-2xl: 1.5rem;
+  --text-3xl: 1.875rem;
+  --text-4xl: 2.25rem;
+
+  --leading-tight: 1.2;
+  --leading-normal: 1.5;
+  --leading-relaxed: 1.625;
+
+  /* Shadows */
+  --shadow-sm: 0 1px 2px rgba(40, 35, 30, 0.04);
+  --shadow-md: 0 2px 8px rgba(40, 35, 30, 0.06);
+  --shadow-lg: 0 8px 24px rgba(40, 35, 30, 0.08);
+
+  /* Layout */
+  --sidebar-w: 260px;
+  --max-content: 1440px;
+  --touch-min: 44px;
+
+  /* Motion */
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --duration-fast: 120ms;
+  --duration-base: 200ms;
+  --duration-slow: 400ms;
+
+  /* ==========================================================
+     Glass / translucent surfaces
+     ========================================================== */
+
+  /* Mobile dock */
+  --dock-bg: rgba(253, 252, 248, 0.68);
+  --dock-border: rgba(40, 35, 30, 0.08);
+  --dock-shadow:
+    0 1px 2px rgba(40, 35, 30, 0.04),
+    0 12px 40px rgba(40, 35, 30, 0.12);
+  --dock-divider: rgba(40, 35, 30, 0.1);
+
+  /* Desktop sidebar
+     Lower opacity = more of the background shows through. */
+  --sidebar-bg: rgba(253, 252, 248, 0.34);
+  --sidebar-border: rgba(40, 35, 30, 0.10);
+
+  color-scheme: light dark;
+}
+
+
+/* ============================================================
+   AUTO DARK MODE
+   ============================================================ */
+   @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      /* ========================================================
+         DARK THEME — BuckDuck
+         Base:     #1F2022
+         Surface:  #292A2C
+         ======================================================== */
+  
+      /* Brand */
+      --color-brand: #6fa68a;
+      --color-brand-hover: #84ba9f;
+      --color-brand-soft: #243029;
+      --color-brand-fg: #1a1d24;
+      --color-accent: #d4a050;
+      --color-accent-soft: #2a2210;
+  
+      /* Surfaces */
+      --color-bg: #1F2022;
+      --color-surface: #292A2C;
+      --color-surface-2: #303133;
+  
+      /* Text */
+      --color-text: #e1e2e3;
+      --color-text-muted: #a7a9ac;
+      --color-text-subtle: #737579;
+      --color-text-on-brand: #1a1d24;
+  
+      /* Borders */
+      --color-border: rgba(255, 255, 255, 0.075);
+      --color-border-strong: rgba(255, 255, 255, 0.12);
+  
+      /* Status */
+      --color-success: #6fbf8a;
+      --color-success-soft: #202b24;
+      --color-warning: #d4a050;
+      --color-warning-soft: #2a2418;
+      --color-danger: #d68070;
+      --color-danger-soft: #2a1d1b;
+      --color-info: #7090c0;
+      --color-info-soft: #1e2530;
+  
+      /* Shadows */
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.25);
+      --shadow-md: 0 2px 8px rgba(0, 0, 0, 0.3);
+      --shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.4);
+  
+      /* ========================================================
+         Glass / translucent UI
+         ======================================================== */
+  
+      --dock-bg: rgba(41, 42, 44, 0.72);
+      --dock-border: rgba(255, 255, 255, 0.07);
+      --dock-shadow:
+        0 1px 2px rgba(0, 0, 0, 0.25),
+        0 12px 40px rgba(0, 0, 0, 0.45);
+      --dock-divider: rgba(255, 255, 255, 0.09);
+  
+      /* Sidebar is intentionally translucent */
+      --sidebar-bg: rgba(41, 42, 44, 0.62);
+    }
+  }
+
+
+/* ============================================================
+   MANUAL DARK OVERRIDE
+   ============================================================ */
+
+   :root[data-theme="dark"] {
+    /* ========================================================
+       DARK THEME — Manual Override
+       Base:     #1F2022
+       Surface:  #292A2C
+       ======================================================== */
+  
+    /* Brand */
+    --color-brand: #6fa68a;
+    --color-brand-hover: #84ba9f;
+    --color-brand-soft: #243029;
+    --color-brand-fg: #1a1d24;
+    --color-accent: #d4a050;
+    --color-accent-soft: #2a2210;
+  
+    /* Surfaces */
+    --color-bg: #1F2022;
+    --color-surface: #292A2C;
+    --color-surface-2: #303133;
+  
+    /* Text */
+    --color-text: #e1e2e3;
+    --color-text-muted: #a7a9ac;
+    --color-text-subtle: #737579;
+    --color-text-on-brand: #1a1d24;
+  
+    /* Borders */
+    --color-border: rgba(255, 255, 255, 0.075);
+    --color-border-strong: rgba(255, 255, 255, 0.12);
+  
+    /* Status */
+    --color-success: #6fbf8a;
+    --color-success-soft: #202b24;
+    --color-warning: #d4a050;
+    --color-warning-soft: #2a2418;
+    --color-danger: #d68070;
+    --color-danger-soft: #2a1d1b;
+    --color-info: #7090c0;
+    --color-info-soft: #1e2530;
+  
+    /* Shadows */
+    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.25);
+    --shadow-md: 0 2px 8px rgba(0, 0, 0, 0.3);
+    --shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.4);
+  
+    /* Glass / translucent UI */
+    --dock-bg: rgba(41, 42, 44, 0.72);
+    --dock-border: rgba(255, 255, 255, 0.07);
+    --dock-shadow:
+      0 1px 2px rgba(0, 0, 0, 0.25),
+      0 12px 40px rgba(0, 0, 0, 0.45);
+    --dock-divider: rgba(255, 255, 255, 0.09);
+  
+    /* Transparent sidebar */
+    --sidebar-bg: rgba(41, 42, 44, 0.62);
+  }
+
+
+/* ============================================================
+   MANUAL LIGHT OVERRIDE
+   ============================================================ */
+
+:root[data-theme="light"] {
+  color-scheme: light;
+
+  --sidebar-bg: rgba(253, 252, 248, 0.34);
+  --sidebar-border: rgba(40, 35, 30, 0.10);
+}
+
+
+/* ============================================================
+   REDUCED MOTION
+   ============================================================ */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+
+/* ============================================================
+   RESET & BASE
+   ============================================================ */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+
+  font-family: var(--font-sans);
+  font-size: var(--text-base);
+  line-height: var(--leading-normal);
+
+  color: var(--color-text);
+  background: var(--color-bg);
+
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+
+  -webkit-tap-highlight-color: transparent;
+
+  overscroll-behavior-y: contain;
+}
+
+
+/* ============================================================
+   TYPOGRAPHY
+   ============================================================ */
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  margin: 0;
+
+  font-family: var(--font-display);
+  line-height: var(--leading-tight);
+  letter-spacing: -0.015em;
+
+  color: var(--color-text);
+}
+
+h1 {
+  font-size: var(--text-3xl);
+  font-weight: 800;
+}
+
+h2 {
+  font-size: var(--text-2xl);
+  font-weight: 700;
+}
+
+h3 {
+  font-size: var(--text-xl);
+  font-weight: 600;
+}
+
+h4 {
+  font-size: var(--text-lg);
+  font-weight: 600;
+}
+
+h5 {
+  font-size: var(--text-base);
+  font-weight: 600;
+}
+
+h6 {
+  font-size: var(--text-sm);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+p {
+  margin: 0;
+}
+
+a {
+  color: var(--color-brand);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+a:focus-visible {
+  outline: 2px solid var(--color-brand);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+button:focus-visible,
+[role="button"]:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+a:focus-visible {
+  outline: 2px solid var(--color-brand);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+input,
+select,
+textarea {
+  font-family: inherit;
+  color-scheme: light dark;
+}
+
+input,
+select,
+textarea,
+button {
+  min-height: var(--touch-min);
+}
+
+
+/* ============================================================
+   ACCESSIBILITY
+   ============================================================ */
+
+.sr-only {
+  position: absolute;
+
+  width: 1px;
+  height: 1px;
+
+  padding: 0;
+  margin: -1px;
+
+  overflow: hidden;
+
+  clip: rect(0, 0, 0, 0);
+
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip-link {
+  position: absolute;
+
+  top: -40px;
+  left: var(--space-4);
+
+  background: var(--color-brand);
+  color: var(--color-text-on-brand);
+
+  padding: var(--space-2) var(--space-4);
+
+  border-radius: var(--radius-md);
+
+  z-index: 1000;
+
+  transition: top var(--duration-fast) var(--ease);
+
+  min-height: auto;
+}
+
+.skip-link:focus {
+  top: var(--space-4);
+}
+
+
+/* ============================================================
+   SCROLLBAR
+   ============================================================ */
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-border-strong) transparent;
+}
+
+*::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+*::-webkit-scrollbar-thumb {
+  background: var(--color-border-strong);
+  border-radius: var(--radius-pill);
+}
+
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+
+/* ============================================================
+   PAGE ENTER ANIMATION
+   ============================================================ */
+
+@keyframes bd-page-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.bd-page {
+  animation: bd-page-in 280ms var(--ease) both;
+
+  min-width: 0;
+
+  overflow-wrap: anywhere;
+  overflow-x: hidden;
+}
+
+/*
+   IMPORTANT:
+   Do not globally apply flex-wrap to every element.
+   It interferes with grids, navs, buttons and other layouts.
+*/
+
+
+/* ============================================================
+   DEMO DATA BANNER
+   ============================================================ */
+
+.bd-demo-banner {
+  margin-bottom: var(--space-6);
+
+  padding: var(--space-2) var(--space-4);
+
+  background: var(--color-warning-soft);
+  color: var(--color-warning);
+
+  border-radius: var(--radius-md);
+
+  font-size: var(--text-sm);
+  font-weight: 600;
+
+  border: 1px solid color-mix(
+    in srgb,
+    var(--color-warning) 30%,
+    transparent
+  );
+
+  display: flex;
+  align-items: center;
+
+  gap: var(--space-2);
+
+  flex-wrap: wrap;
+}
+
+
+/* ============================================================
+   DESKTOP SIDEBAR
+   macOS / Finder-inspired translucent material
+   ============================================================ */
+
+   .bd-sidebar {
+    position: fixed;
+    inset: 0 auto 0 0;
+    width: var(--sidebar-w);
+    height: 100dvh;
+    z-index: 100;
+  
+    display: flex;
+    flex-direction: column;
+  
+    padding: var(--space-5) var(--space-3);
+  
+    background: var(--sidebar-bg);
+    border-right: 1px solid var(--color-border);
+  
+    backdrop-filter: blur(28px) saturate(150%);
+    -webkit-backdrop-filter: blur(28px) saturate(150%);
+  
+    overflow-y: auto;
+  }
+
+
+/* Subtle inner highlight */
+.bd-sidebar::after {
+  content: '';
+
+  position: absolute;
+
+  top: 0;
+  right: 0;
+  bottom: 0;
+
+  width: 1px;
+
+  pointer-events: none;
+
+  background: color-mix(
+    in srgb,
+    white 10%,
+    transparent
+  );
+}
+
+
+/* ============================================================
+   SIDEBAR BRAND
+   ============================================================ */
+
+.bd-sidebar-brand {
+  display: flex;
+  align-items: center;
+
+  gap: var(--space-3);
+
+  padding: var(--space-2) var(--space-3);
+
+  margin-bottom: var(--space-6);
+
+  color: var(--color-text);
+
+  text-decoration: none;
+
+  border-radius: var(--radius-md);
+
+  transition:
+    background-color var(--duration-fast) var(--ease);
+}
+
+.bd-sidebar-brand:hover {
+  text-decoration: none;
+
+  background: color-mix(
+    in srgb,
+    var(--color-text) 5%,
+    transparent
+  );
+}
+
+.bd-sidebar-brand-mark {
+  width: 36px;
+  height: 36px;
+
+  flex: 0 0 auto;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: var(--color-brand);
+
+  color: var(--color-text-on-brand);
+
+  border-radius: 9px;
+
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 800;
+
+  line-height: 1;
+}
+
+.bd-sidebar-brand-text {
+  display: flex;
+  flex-direction: column;
+
+  min-width: 0;
+
+  line-height: 1.15;
+}
+
+.bd-sidebar-brand-name {
+  font-family: var(--font-display);
+
+  font-size: var(--text-lg);
+  font-weight: 700;
+
+  color: var(--color-text);
+
+  white-space: nowrap;
+}
+
+.bd-sidebar-brand-sub {
+  margin-top: 3px;
+
+  font-size: 11px;
+
+  color: var(--color-text-muted);
+
+  white-space: nowrap;
+}
+
+
+/* ============================================================
+   SIDEBAR SECTIONS
+   ============================================================ */
+
+.bd-sidebar-section {
+  display: flex;
+  flex-direction: column;
+
+  gap: 3px;
+}
+
+.bd-sidebar-section-label {
+  padding: 0 var(--space-3);
+
+  margin-bottom: var(--space-2);
+
+  color: var(--color-text-subtle);
+
+  font-size: 11px;
+  font-weight: 700;
+
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+}
+
+.bd-sidebar-nav {
+  display: flex;
+  flex-direction: column;
+
+  gap: 2px;
+}
+
+
+/* ============================================================
+   SIDEBAR NAVIGATION
+   ============================================================ */
+
+.bd-sidebar-link {
+  position: relative;
+
+  display: flex;
+  align-items: center;
+
+  width: 100%;
+  min-width: 0;
+  min-height: 40px;
+
+  gap: var(--space-3);
+
+  padding: 8px 12px;
+
+  border: 0;
+  border-radius: 8px;
+
+  background: transparent;
+
+  color: var(--color-text-muted);
+
+  font-family: var(--font-sans);
+  font-size: var(--text-sm);
+  font-weight: 600;
+
+  text-decoration: none;
+
+  cursor: pointer;
+
+  transition:
+    background-color var(--duration-fast) var(--ease),
+    color var(--duration-fast) var(--ease);
+}
+
+.bd-sidebar-link:hover {
+  color: var(--color-text);
+
+  text-decoration: none;
+
+  background: color-mix(
+    in srgb,
+    var(--color-text) 6%,
+    transparent
+  );
+}
+
+.bd-sidebar-link[aria-current="page"] {
+  color: var(--color-text);
+
+  background: color-mix(
+    in srgb,
+    var(--color-brand) 11%,
+    transparent
+  );
+}
+
+.bd-sidebar-link[aria-current="page"]::before {
+  content: '';
+
+  position: absolute;
+
+  left: 0;
+  top: 8px;
+  bottom: 8px;
+
+  width: 3px;
+
+  border-radius: 0 3px 3px 0;
+
+  background: var(--color-brand);
+}
+
+.bd-sidebar-link-icon {
+  width: 19px;
+  height: 19px;
+
+  flex: 0 0 auto;
+
+  display: block;
+
+  stroke: currentColor;
+  fill: none;
+
+  stroke-width: 1.75;
+
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+
+/* Theme button should not get active-page indicator */
+.bd-sidebar-theme-toggle::before {
+  content: none !important;
+}
+
+
+/* ============================================================
+   SIDEBAR BOTTOM
+   ============================================================ */
+
+.bd-sidebar-bottom {
+  display: flex;
+  flex-direction: column;
+
+  gap: var(--space-5);
+
+  margin-top: auto;
+
+  padding-top: var(--space-4);
+}
+
+.bd-sidebar-theme-label {
+  display: block;
+
+  font-size: var(--text-sm);
+  font-weight: 600;
+
+  color: inherit;
+}
+
+.bd-sidebar-theme-icon {
+  width: 19px;
+  height: 19px;
+}
+
+
+/* ============================================================
+   SIDEBAR FOOTER
+   ============================================================ */
+
+.bd-sidebar-footer {
+  padding: var(--space-3);
+
+  border-top: 1px solid var(--color-border);
+}
+
+.bd-sidebar-footer-line {
+  display: flex;
+  align-items: center;
+
+  gap: var(--space-2);
+
+  color: var(--color-text-muted);
+
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.bd-sidebar-footer-dot {
+  width: 6px;
+  height: 6px;
+
+  flex: 0 0 auto;
+
+  border-radius: 50%;
+
+  background: var(--color-brand);
+}
+
+.bd-sidebar-footer-version {
+  display: block;
+
+  margin-top: 3px;
+
+  color: var(--color-text-subtle);
+
+  font-size: 10px;
+}
+
+
+/* ============================================================
+   MAIN APPLICATION CONTENT
+   ============================================================ */
+
+.bd-app-content {
+  min-width: 0;
+  min-height: 100dvh;
+
+  margin-left: var(--sidebar-w);
+
+  /*
+     Keep the main application surface opaque by default.
+     The sidebar sits above this layer and gets its blur from
+     whatever is underneath the application.
+  */
+  background: var(--color-bg);
+}
+
+.bd-app-content .bd-page {
+  width: 100%;
+  max-width: var(--max-content);
+
+  margin: 0 auto;
+
+  padding: var(--space-8) var(--space-10);
+}
+
+
+/* ============================================================
+   MOBILE FLOATING DOCK
+   ============================================================ */
+
+.bd-dock {
+  position: fixed;
+
+  left: 50%;
+  bottom: calc(
+    var(--space-4) +
+    env(safe-area-inset-bottom, 0px)
+  );
+
+  transform: translateX(-50%);
+
+  z-index: 50;
+
+  display: flex;
+  align-items: center;
+
+  gap: 2px;
+
+  padding: 8px 12px;
+
+  background: var(--dock-bg);
+
+  border: 1px solid var(--dock-border);
+
+  border-radius: 22px;
+
+  box-shadow: var(--dock-shadow);
+
+  backdrop-filter:
+    blur(24px)
+    saturate(180%);
+
+  -webkit-backdrop-filter:
+    blur(24px)
+    saturate(180%);
+
+  animation: bd-dock-rise 600ms var(--ease) both;
+
+  animation-delay: 200ms;
+
+  touch-action: pan-y;
+}
+
+@keyframes bd-dock-rise {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 30px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+}
+
+.bd-dock-divider {
+  width: 1px;
+
+  align-self: center;
+
+  height: 28px;
+
+  background: var(--dock-divider);
+
+  margin: 0 6px;
+
+  flex: 0 0 auto;
+}
+
+.bd-dock-item {
+  position: relative;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 48px;
+  height: 48px;
+
+  flex: 0 0 auto;
+
+  border-radius: 12px;
+
+  color: var(--color-text-muted);
+
+  text-decoration: none;
+
+  background: transparent;
+
+  border: 0;
+
+  padding: 0;
+
+  cursor: pointer;
+
+  font: inherit;
+
+  transition:
+    color var(--duration-fast) var(--ease),
+    background-color var(--duration-fast) var(--ease);
+
+  -webkit-tap-highlight-color: transparent;
+}
+
+.bd-dock-item:hover {
+  color: var(--color-text);
+}
+
+.bd-dock-item:active {
+  background: color-mix(
+    in srgb,
+    var(--color-text) 8%,
+    transparent
+  );
+}
+
+.bd-dock-item[aria-current="page"] {
+  color: var(--color-brand);
+}
+
+.bd-dock-item-icon {
+  width: 24px;
+  height: 24px;
+
+  display: block;
+
+  stroke: currentColor;
+  fill: none;
+
+  stroke-width: 1.75;
+
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.bd-dock-item-tooltip {
+  position: absolute;
+
+  left: 50%;
+  bottom: calc(100% + 12px);
+
+  padding: 4px 10px;
+
+  background: var(--color-text);
+  color: var(--color-bg);
+
+  font-family: var(--font-sans);
+
+  font-size: 12px;
+  font-weight: 700;
+
+  letter-spacing: 0.02em;
+
+  white-space: nowrap;
+
+  border-radius: 6px;
+
+  opacity: 0;
+
+  pointer-events: none;
+
+  transform:
+    translateX(-50%)
+    translateY(4px);
+
+  transition:
+    opacity 150ms var(--ease),
+    transform 150ms var(--ease);
+}
+
+.bd-dock-item:hover .bd-dock-item-tooltip,
+.bd-dock-item:focus-visible .bd-dock-item-tooltip {
+  opacity: 1;
+
+  transform:
+    translateX(-50%)
+    translateY(0);
+}
+
+
+/* ============================================================
+   DESKTOP
+   ============================================================ */
+
+@media (min-width: 900px) {
+  .bd-dock {
+    display: none;
+  }
+}
+
+
+/* ============================================================
+   TABLET / MOBILE
+   ============================================================ */
+
+@media (max-width: 899px) {
+  .bd-sidebar {
+    display: none;
+  }
+
+  .bd-app-content {
+    margin-left: 0;
+
+    padding-bottom:
+      calc(
+        80px +
+        env(safe-area-inset-bottom, 0px)
+      );
+  }
+
+  .bd-app-content .bd-page {
+    padding:
+      var(--space-6)
+      var(--space-5);
+  }
+
+  .bd-dock {
+    padding: 6px 8px;
+
+    gap: 0;
+  }
+
+  .bd-dock-item {
+    width: 42px;
+    height: 42px;
+  }
+
+  .bd-dock-item-icon {
+    width: 22px;
+    height: 22px;
+  }
+
+  .bd-dock-divider {
+    height: 22px;
+
+    margin: 0 4px;
+  }
+}
+
+
+/* ============================================================
+   VERY NARROW PHONES
+   ============================================================ */
+
+@media (max-width: 380px) {
+  .bd-dock {
+    max-width: calc(100vw - 24px);
+  }
+
+  .bd-dock-item {
+    width: 40px;
+  }
+}
+
+
+/* ============================================================
+   SMALL SCREENS
+   ============================================================ */
+
+@media (max-width: 640px) {
+  .bd-app-content .bd-page {
+    padding:
+      var(--space-5)
+      var(--space-4);
+  }
+}
+
+
+/* ============================================================
+   DESKTOP CONTENT WIDTH / GUTTERS
+   ============================================================ */
+
+@media (min-width: 900px) and (max-width: 1199px) {
+  .bd-sidebar {
+    width: 224px;
+  }
+
+  .bd-app-content {
+    margin-left: 224px;
+  }
+
+  .bd-app-content .bd-page {
+    max-width: 1100px;
+
+    padding:
+      36px
+      28px
+      48px;
+  }
+}
+
+@media (min-width: 1200px) and (max-width: 1439px) {
+  .bd-sidebar {
+    width: 240px;
+  }
+
+  .bd-app-content {
+    margin-left: 240px;
+  }
+
+  .bd-app-content .bd-page {
+    max-width: 1240px;
+
+    padding:
+      40px
+      36px
+      56px;
+  }
+}
+
+@media (min-width: 1440px) and (max-width: 1919px) {
+  .bd-sidebar {
+    width: 248px;
+  }
+
+  .bd-app-content {
+    margin-left: 248px;
+  }
+
+  .bd-app-content .bd-page {
+    max-width: 1320px;
+
+    padding:
+      44px
+      40px
+      64px;
+  }
+}
+
+@media (min-width: 1920px) {
+  .bd-sidebar {
+    width: 260px;
+  }
+
+  .bd-app-content {
+    margin-left: 260px;
+  }
+
+  .bd-app-content .bd-page {
+    max-width: 1440px;
+
+    padding:
+      48px
+      48px
+      72px;
+  }
+}
+
+
+/* ============================================================
+   TOUCH DEVICES
+   ============================================================ */
+
+@media (hover: none) and (pointer: coarse) {
+  .bd-dock-item:hover {
+    color: var(--color-text-muted);
+
+    background: transparent;
+  }
+
+  .bd-sidebar-link:hover {
+    background: transparent;
+  }
+
+  .bd-dock-item:active {
+    background: color-mix(
+      in srgb,
+      var(--color-text) 10%,
+      transparent
+    );
+  }
+
+  .bd-sidebar-link:active {
+    background: color-mix(
+      in srgb,
+      var(--color-text) 8%,
+      transparent
+    );
+  }
+}
+
+
+/* ============================================================
+   TRANSACTIONS
+   ============================================================ */
+
+.bd-tx-filters {
+  display: grid;
+
+  grid-template-columns: 1fr;
+
+  gap: var(--space-3);
+}
+
+.bd-tx-filter {
+  display: flex;
+  flex-direction: column;
+}
+
+.bd-tx-label {
+  display: block;
+
+  font-size: var(--text-sm);
+  font-weight: 600;
+
+  color: var(--color-text-muted);
+
+  margin-bottom: var(--space-1);
+}
+
+.bd-tx-input {
+  width: 100%;
+
+  padding:
+    var(--space-2)
+    var(--space-3);
+
+  border-radius: var(--radius-md);
+
+  border: 1px solid var(--color-border-strong);
+
+  background: var(--color-surface);
+
+  font-family: inherit;
+
+  font-size: var(--text-sm);
+
+  color: var(--color-text);
+}
+
+.bd-tx-table {
+  width: 100%;
+
+  border-collapse: collapse;
+
+  font-size: var(--text-sm);
+}
+
+.bd-tx-table thead th {
+  padding:
+    var(--space-3)
+    var(--space-4);
+
+  font-size: var(--text-xs);
+  font-weight: 600;
+
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+
+  color: var(--color-text-muted);
+
+  text-align: left;
+
+  border-bottom: 1px solid var(--color-border);
+
+  background: var(--color-surface-2);
+}
+
+.bd-tx-table tbody td {
+  padding:
+    var(--space-3)
+    var(--space-4);
+
+  vertical-align: middle;
+
+  border-bottom: 1px solid var(--color-border);
+}
+
+.bd-tx-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.bd-tx-table .bd-tx-num {
+  text-align: right;
+
+  font-weight: 600;
+
+  font-variant-numeric: tabular-nums;
+
+  white-space: nowrap;
+}
+
+.bd-tx-table .bd-tx-merchant {
+  font-weight: 500;
+}
+
+.bd-tx-table .bd-tx-actions {
+  text-align: right;
+
+  width: 1%;
+
+  white-space: nowrap;
+}
+
+.bd-tx-table .bd-tx-income {
+  color: var(--color-success);
+}
+
+.bd-tx-table .bd-tx-category-dot {
+  display: inline-block;
+
+  width: 8px;
+  height: 8px;
+
+  border-radius: 50%;
+
+  margin-right: 6px;
+
+  vertical-align: middle;
+}
+
+.bd-tx-table .bd-tx-empty {
+  padding:
+    var(--space-8)
+    var(--space-4);
+
+  text-align: center;
+
+  color: var(--color-text-muted);
+}
+
+
+/* ============================================================
+   TRANSACTION FILTERS — TABLET / DESKTOP
+   ============================================================ */
+
+@media (min-width: 720px) {
+  .bd-tx-filters {
+    grid-template-columns:
+      2fr
+      1fr
+      1fr;
+
+    align-items: end;
+  }
+}
+
+
+/* ============================================================
+   TRANSACTIONS — MOBILE CARD LIST
+   ============================================================ */
+
+@media (max-width: 719px) {
+  .bd-tx-table,
+  .bd-tx-table tbody,
+  .bd-tx-table tr,
+  .bd-tx-table td {
+    display: block;
+
+    width: 100%;
+  }
+
+  .bd-tx-table thead {
+    display: none;
+  }
+
+  .bd-tx-table tbody tr {
+    padding:
+      var(--space-3)
+      var(--space-4);
+
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .bd-tx-table tbody tr:last-child {
+    border-bottom: 0;
+  }
+
+  .bd-tx-table tbody td {
+    padding:
+      var(--space-1)
+      0;
+
+    border: 0;
+  }
+
+  .bd-tx-table tbody td::before {
+    content: attr(data-label);
+
+    display: inline-block;
+
+    width: 7.5em;
+
+    margin-right: var(--space-2);
+
+    font-size: var(--text-xs);
+    font-weight: 600;
+
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+
+    color: var(--color-text-muted);
+  }
+
+  .bd-tx-table tbody td[data-label=""]::before {
+    content: none;
+  }
+
+  .bd-tx-table tbody td:first-child {
+    padding-top: var(--space-2);
+  }
+
+  .bd-tx-table .bd-tx-actions {
+    text-align: right;
+
+    margin-top: var(--space-2);
+  }
+
+  .bd-tx-table .bd-tx-num {
+    text-align: left;
+
+    white-space: normal;
+  }
+}
+
+
+/* ============================================================
+   REDUCED MOTION — DOCK
+   ============================================================ */
+
+@media (prefers-reduced-motion: reduce) {
+  .bd-dock {
+    animation: none;
+  }
+}
