@@ -2,6 +2,7 @@
 
 > Where did my money actually go? An AI-enhanced personal finance awareness, for UPI-first students, or rather individuals..
 
+(#Note: Worry not, soon enough I ought to rewrite it all by myself, rather than relying on a model. For the urgency, this will do. My apologies.)
 A small, production-ready React + Vite + TypeScript capstone that turns messy transaction history into a clear picture of "where it went" + "one specific thing to do about it." The app runs entirely in the browser; the AI feature is a thin serverless proxy so the API key never leaves the server.
 
 ## Project Brief
